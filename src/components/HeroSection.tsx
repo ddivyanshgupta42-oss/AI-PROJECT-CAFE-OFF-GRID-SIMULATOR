@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { formatInrCompact } from '../utils/solarEngine';
+import heroSolarCafeImg from '../assets/images/hero_solar_cafe_1795945476885.jpg';
 
 interface HeroSectionProps {
   totalDailyLoadKwh: number;
@@ -10,7 +11,7 @@ interface HeroSectionProps {
   onStartSimulation: () => void;
 }
 
-const HERO_IMAGE_PATH = '/src/assets/images/hero_solar_cafe_1795945476885.jpg';
+const HERO_IMAGE_PATH = heroSolarCafeImg;
 
 export function HeroSection({
   totalDailyLoadKwh,
