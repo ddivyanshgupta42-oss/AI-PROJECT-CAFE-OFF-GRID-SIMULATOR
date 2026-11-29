@@ -1,0 +1,6 @@
+{
+  "name": "AE-1 | Café Solar Simulator",
+  "description": "Hybrid solar and battery feasibility simulator and investor dossier generator for commercial cafés with Global Solar Atlas roof coordinate reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

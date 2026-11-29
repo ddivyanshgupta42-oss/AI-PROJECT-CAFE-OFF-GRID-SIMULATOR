@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-ivory: #F7F5EF;
+  --color-stone-light: #F8F9FA;
+  --color-forest: #234638;
+  --color-forest-hover: #1B372C;
+  --color-charcoal: #1A1A1A;
+  --color-slate-muted: #64748B;
+  --color-sage: #A7B9A5;
+  --color-espresso: #795A45;
+  --color-surface: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F5EF;
+    color: #1A1A1A;
+    scroll-behavior: smooth;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Diffused architectural card elevation */
+.ae-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(167, 185, 165, 0.45);
+  box-shadow: 0 4px 24px rgba(26, 26, 26, 0.04);
+}
+
+/* Lightweight scroll-reveal animation (compositor-only opacity + transform) */
+.ae-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1), transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ae-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ae-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Custom architectural range slider for Solar Offset Target */
+input[type="range"].ae-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #E4E1D8;
+  outline: none;
+}
+
+input[type="range"].ae-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #234638;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(26, 26, 26, 0.25);
+  cursor: pointer;
+  transition: transform 200ms ease;
+}
+
+input[type="range"].ae-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].ae-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #234638;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(26, 26, 26, 0.25);
+  cursor: pointer;
+  transition: transform 200ms ease;
+}
+
+/* Print-Ready Architectural Investor Feasibility Report */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+    font-size: 10.5pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .ae-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .print-report-container {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
